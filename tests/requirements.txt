@@ -8,6 +8,12 @@
 # supports; see `requires-python` in the homeassistant package.
 pytest-homeassistant-custom-component
 
+# habluetooth 10 removed util.recover_adapter, which the harness above still
+# patches, so every test errors during setup. Home Assistant only asks for
+# >=4.0 transitively, so pip picks 10 unless told otherwise. Drop this once the
+# harness works with it.
+habluetooth<10
+
 # The portal client. 0.2.0 is the first release for the new member portal; the
 # 0.1.x releases talk to the old one, so these tests fail against them.
 pfau-occupancy>=0.2.0
